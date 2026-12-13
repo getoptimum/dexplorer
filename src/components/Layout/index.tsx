@@ -57,7 +57,12 @@ export default function Layout({ children }: { children: ReactNode }) {
         return
       }
 
-      const address = window.localStorage.getItem(LS_RPC_ADDRESS)
+      let address: string | null = null
+      try {
+        address = window.localStorage.getItem(LS_RPC_ADDRESS)
+      } catch {
+        address = null
+      }
       if (!address) {
         setIsLoading(false)
         return
