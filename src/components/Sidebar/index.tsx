@@ -104,8 +104,12 @@ const SidebarContent = ({ onClose, ...rest }: SidebarProps) => {
   const handleDisconnect = () => {
     subsNewBlock?.unsubscribe()
     subsTxEvent?.unsubscribe()
-    window.localStorage.removeItem(LS_RPC_ADDRESS)
-    window.localStorage.removeItem(LS_RPC_ADDRESS_LIST)
+    try {
+      window.localStorage.removeItem(LS_RPC_ADDRESS)
+      window.localStorage.removeItem(LS_RPC_ADDRESS_LIST)
+    } catch {
+      // Ignore storage access errors so disconnect redirect still proceeds
+    }
     window.location.replace('/')
   }
 
