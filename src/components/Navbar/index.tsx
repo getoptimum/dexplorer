@@ -129,10 +129,14 @@ export default function Navbar() {
       return
     }
     await connectClient(addr)
-    window.localStorage.setItem(
-      LS_RPC_ADDRESS_LIST,
-      JSON.stringify([addr, ...rpcAddresses])
-    )
+    try {
+      window.localStorage.setItem(
+        LS_RPC_ADDRESS_LIST,
+        JSON.stringify([addr, ...rpcAddresses])
+      )
+    } catch {
+      // Ignore storage access/quota errors
+    }
     setRPCList(getRPCList())
   }
 
@@ -195,10 +199,14 @@ export default function Navbar() {
   const removeChain = (rpcAddress: string) => {
     const rpcList = getRPCList()
     const updatedList = rpcList.filter((rpc: string) => rpc !== rpcAddress)
-    window.localStorage.setItem(
-      LS_RPC_ADDRESS_LIST,
-      JSON.stringify(updatedList)
-    )
+    try {
+      window.localStorage.setItem(
+        LS_RPC_ADDRESS_LIST,
+        JSON.stringify(updatedList)
+      )
+    } catch {
+      // Ignore storage access/quota errors
+    }
     setRPCList(getRPCList())
   }
 
