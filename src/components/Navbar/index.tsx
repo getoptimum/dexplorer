@@ -174,10 +174,14 @@ export default function Navbar() {
   }
 
   const getRPCList = () => {
-    const rpcAddresses = JSON.parse(
-      window.localStorage.getItem(LS_RPC_ADDRESS_LIST) || '[]'
-    )
-    return rpcAddresses
+    try {
+      const rpcAddresses = JSON.parse(
+        window.localStorage.getItem(LS_RPC_ADDRESS_LIST) || '[]'
+      )
+      return Array.isArray(rpcAddresses) ? rpcAddresses : []
+    } catch {
+      return []
+    }
   }
 
   const onChangeRPC = () => {
