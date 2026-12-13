@@ -87,18 +87,26 @@ export default function Layout({ children }: { children: ReactNode }) {
     return url
   }
 
+  const safeRemoveRpcAddress = () => {
+    try {
+      window.localStorage.removeItem(LS_RPC_ADDRESS)
+    } catch {
+      // Ignore storage access errors
+    }
+  }
+
   const connect = async (address: string) => {
     try {
       const isValid = await validateConnection(address)
       if (!isValid) {
-        window.localStorage.removeItem(LS_RPC_ADDRESS)
+        safeRemoveRpcAddress()
         setIsLoading(false)
         return
       }
 
       const tmClient = await connectWebsocketClient(address)
       if (!tmClient) {
-        window.localStorage.removeItem(LS_RPC_ADDRESS)
+        safeRemoveRpcAddress()
         setIsLoading(false)
         return
       }
@@ -108,10 +116,14 @@ export default function Layout({ children }: { children: ReactNode }) {
       dispatch(setRPCAddress(address))
 
       setIsLoading(false)
-      window.localStorage.setItem(LS_RPC_ADDRESS, address)
+      try {
+        window.localStorage.setItem(LS_RPC_ADDRESS, address)
+      } catch {
+        // Ignore storage access/quota errors
+      }
     } catch (err) {
       console.error(err)
-      window.localStorage.removeItem(LS_RPC_ADDRESS)
+      safeRemoveRpcAddress()
       setIsLoading(false)
       return
     }
