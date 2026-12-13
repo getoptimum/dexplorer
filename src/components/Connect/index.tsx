@@ -81,11 +81,15 @@ export default function Connect() {
       dispatch(setRPCAddress(rpcAddress))
       setState('success')
 
-      window.localStorage.setItem(LS_RPC_ADDRESS, rpcAddress)
-      window.localStorage.setItem(
-        LS_RPC_ADDRESS_LIST,
-        JSON.stringify([rpcAddress])
-      )
+      try {
+        window.localStorage.setItem(LS_RPC_ADDRESS, rpcAddress)
+        window.localStorage.setItem(
+          LS_RPC_ADDRESS_LIST,
+          JSON.stringify([rpcAddress])
+        )
+      } catch {
+        // Ignore storage access/quota errors after successful connection
+      }
     } catch (err) {
       console.error(err)
       setError(true)
