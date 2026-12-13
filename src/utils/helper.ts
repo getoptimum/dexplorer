@@ -108,7 +108,12 @@ export const normalizeUrl = (urlString: string): string => {
 export const getUrlFromPath = (pathString: string): string => {
   const regex = /(?:\?|&)rpc=([^&]+)/
   const match = regex.exec(pathString)
-  return match ? decodeURIComponent(match[1]) : ''
+  if (!match) return ''
+  try {
+    return decodeURIComponent(match[1])
+  } catch {
+    return match[1]
+  }
 }
 
 export function removeTrailingSlash(url: string): string {
